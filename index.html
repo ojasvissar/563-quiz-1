@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSCI 563 Quiz 1 – Complete Study Guide</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #1a1d27; --card2: #20243a;
+    --accent: #6c63ff; --accent2: #00c6ae; --accent3: #ff6584; --accent4: #ffd166;
+    --text: #e8eaf6; --muted: #9099b7; --border: #2e3250;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.75; }
+  .hero { background: linear-gradient(135deg,#1a1d27,#0f1117 60%,#1a0a2e); border-bottom:1px solid var(--border); padding:3rem 2rem 2rem; text-align:center; }
+  .hero h1 { font-size:2.2rem; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--muted); margin-top:.5rem; font-size:1rem; }
+  nav { background:var(--card); border-bottom:1px solid var(--border); padding:.75rem 2rem; position:sticky; top:0; z-index:100; display:flex; gap:1.2rem; flex-wrap:wrap; }
+  nav a { color:var(--muted); text-decoration:none; font-size:.85rem; font-weight:600; letter-spacing:.03em; transition:color .2s; }
+  nav a:hover { color:var(--accent2); }
+  .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  section { margin-bottom:3.5rem; }
+  .section-header { display:flex; align-items:center; gap:1rem; border-bottom:2px solid var(--border); padding-bottom:.75rem; margin-bottom:1.8rem; }
+  .section-num { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; width:2.2rem; height:2.2rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.95rem; flex-shrink:0; }
+  .section-header h2 { font-size:1.45rem; font-weight:700; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.2rem; }
+  .card h3 { font-size:1.05rem; color:var(--accent2); margin-bottom:.6rem; font-weight:700; }
+  .card h4 { font-size:.93rem; color:var(--accent4); margin:1rem 0 .4rem; font-weight:600; }
+  .callout { border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; border-left:4px solid; }
+  .callout.analogy { background:rgba(108,99,255,.1); border-color:var(--accent); }
+  .callout.answer { background:rgba(0,198,174,.1); border-color:var(--accent2); }
+  .callout.warning { background:rgba(255,101,132,.1); border-color:var(--accent3); }
+  .callout.tip { background:rgba(255,209,102,.1); border-color:var(--accent4); }
+  .callout-label { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.4rem; }
+  .callout.analogy .callout-label { color:var(--accent); }
+  .callout.answer .callout-label { color:var(--accent2); }
+  .callout.warning .callout-label { color:var(--accent3); }
+  .callout.tip .callout-label { color:var(--accent4); }
+  .question-block { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1rem; }
+  .question-label { font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent3); margin-bottom:.5rem; }
+  .question-text { font-weight:600; color:var(--text); margin-bottom:.8rem; font-size:1rem; }
+  .answer-label { font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:.4rem; margin-top:.9rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.88rem; }
+  th { background:var(--card2); color:var(--accent2); padding:.6rem .8rem; text-align:left; border:1px solid var(--border); }
+  td { padding:.55rem .8rem; border:1px solid var(--border); color:var(--text); }
+  tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+  code { background:#0d1021; border:1px solid var(--border); border-radius:5px; padding:.15em .4em; font-family:'Cascadia Code','Fira Code',monospace; font-size:.87em; color:var(--accent4); }
+  pre { background:#0d1021; border:1px solid var(--border); border-radius:8px; padding:1rem; overflow-x:auto; margin:.8rem 0; }
+  pre code { background:none; border:none; padding:0; color:#cdd6f4; font-size:.87rem; }
+  .badge { display:inline-block; padding:.2em .7em; border-radius:999px; font-size:.75rem; font-weight:700; margin:.1rem; }
+  .badge.pro { background:rgba(0,198,174,.18); color:var(--accent2); }
+  .badge.con { background:rgba(255,101,132,.18); color:var(--accent3); }
+  .badge.param { background:rgba(108,99,255,.18); color:var(--accent); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  p { margin-bottom:.7rem; }
+  ul,ol { padding-left:1.4rem; margin-bottom:.7rem; }
+  li { margin-bottom:.3rem; }
+  .hl { color:var(--accent2); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🧠 DSCI 563 – Quiz 1 Complete Study Guide</h1>
+  <p>Every concept explained from scratch · K-Means · DBSCAN · PCA · NMF · GMM · Real-life analogies throughout</p>
+</div>
+<nav>
+  <a href="#unsupervised">Unsupervised ML</a>
+  <a href="#kmeans">K-Means</a>
+  <a href="#dbscan">DBSCAN</a>
+  <a href="#pca">PCA</a>
+  <a href="#nmf">NMF</a>
+  <a href="#gmm">GMM</a>
+  <a href="#questions">All Questions</a>
+  <a href="#cheatsheet">Cheat Sheet</a>
+</nav>
+<div class="container">
+
+<!-- SECTION 0 -->
+<section id="unsupervised">
+  <div class="section-header"><div class="section-num">0</div><h2>What is Unsupervised Machine Learning?</h2></div>
+  <div class="card">
+    <h3>Supervised vs. Unsupervised — The Core Difference</h3>
+    <p>In <strong>supervised learning</strong>, you give the machine both data <em>and</em> correct answers. Like a student with a textbook that has an answer key.</p>
+    <p>In <strong>unsupervised learning</strong>, you only give the data — <em>no answers</em>. The machine must find hidden patterns on its own.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🌍 Real-Life Analogy</div>
+      Imagine dropping 1,000 animal photos on a table and saying "sort these." Nobody tells you the categories. You group similar-looking ones together. You might end up with piles of "furry four-legged," "birds," "fish." The machine does exactly this.
+    </div>
+    <h4>The Two Big Tools in This Course</h4>
+    <ul>
+      <li><strong>Clustering</strong> — Group similar things together (K-Means, DBSCAN, GMM)</li>
+      <li><strong>Dimensionality Reduction</strong> — Compress many features into fewer, smarter ones (PCA, NMF)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 1: KMEANS -->
+<section id="kmeans">
+  <div class="section-header"><div class="section-num">1</div><h2>K-Means Clustering</h2></div>
+  <div class="card">
+    <h3>The Core Idea</h3>
+    <p>K-Means groups data into <span class="hl">K clusters</span>. Each cluster has a <strong>centroid</strong> (center point). Every data point belongs to the cluster whose centroid is closest.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🏙️ Fire Station Analogy</div>
+      Imagine placing K fire stations across a city. Every house is served by its nearest station. K-Means places K "stations" (centroids), assigns each point to the nearest one, then moves stations to be the average of all their assigned houses. Repeats until stable.
+    </div>
+    <h4>Step-by-Step Algorithm</h4>
+    <ol>
+      <li><strong>Pick K</strong> — decide how many clusters</li>
+      <li><strong>Initialize K centroids</strong> — randomly or via K-Means++ (smarter)</li>
+      <li><strong>Assignment step</strong> — each point joins its nearest centroid</li>
+      <li><strong>Update step</strong> — move each centroid to the mean of its points</li>
+      <li><strong>Repeat 3 &amp; 4</strong> until nothing changes</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>⚠️ Label Ambiguity — A Crucial Concept</h3>
+    <p>In K-Means, the <em>number</em> assigned to a cluster is meaningless. Only <em>which points are grouped together</em> matters. If Run A calls a group "cluster 1" and Run B calls the same group "cluster 2," the clustering is <strong>identical</strong>.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🧦 Sock Sorting Analogy</div>
+      You and your friend both sort 100 socks into 3 piles the same way. You call them Pile 0, 1, 2. They call them Pile A, B, C. The piles are the same — just different names. In clustering, the name/number doesn't matter, the grouping does.
+    </div>
+  </div>
+  <div class="card">
+    <h3>Parameters vs. Hyperparameters</h3>
+    <p>A <strong>hyperparameter</strong> is something YOU set before training. A <strong>parameter</strong> is something the model <em>learns</em>.</p>
+    <ul>
+      <li><span class="badge param">Hyperparameter</span> <code>n_clusters</code> (K) — you choose this before running</li>
+      <li><span class="badge param">Parameter (learned)</span> W matrix — the K cluster centers, computed by fitting</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Strengths &amp; Weaknesses</h3>
+    <div class="grid2">
+      <div>
+        <h4>✅ Strengths</h4>
+        <ul>
+          <li><span class="badge pro">Fast &amp; scalable</span></li>
+          <li><span class="badge pro">Simple to understand</span></li>
+          <li><span class="badge pro">Works well on round clusters</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>❌ Weaknesses</h4>
+        <ul>
+          <li><span class="badge con">Must choose K</span></li>
+          <li><span class="badge con">Fails on non-spherical shapes</span> (rings, crescents)</li>
+          <li><span class="badge con">Fails on clusters of different density/size</span></li>
+          <li><span class="badge con">Sensitive to outliers</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warning">
+      <div class="callout-label">⚠️ K-Means Assumes</div>
+      All clusters are roughly <strong>spherical and similarly sized</strong>. Violate this assumption and K-Means will fail!
+    </div>
+  </div>
+  <div class="card">
+    <h3>Choosing K — The Elbow Method &amp; Silhouette Score</h3>
+    <p>Run K-Means for K = 2, 3, 4, 5... and plot <strong>inertia</strong> (sum of distances from each point to its centroid). Look for the "elbow" — where adding more clusters gives diminishing returns.</p>
+    <p><strong>Silhouette score</strong> measures how well each point fits its cluster vs. others. Ranges from -1 to 1; higher is better. Look for the peak.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: DBSCAN -->
+<section id="dbscan">
+  <div class="section-header"><div class="section-num">2</div><h2>DBSCAN</h2></div>
+  <div class="card">
+    <h3>The Core Idea</h3>
+    <p>DBSCAN (Density-Based Spatial Clustering of Applications with Noise) finds clusters as <strong>dense regions</strong> of points. Sparse regions are labeled <strong>noise</strong>. No need to pick K!</p>
+    <div class="callout analogy">
+      <div class="callout-label">🌆 City Population Analogy</div>
+      On a map, dense neighborhoods = clusters. Sparse countryside between cities = noise/outliers. DBSCAN draws boundaries where population drops below a threshold. Cities can be any shape — L-shaped, circular, whatever — as long as they're dense enough internally.
+    </div>
+  </div>
+  <div class="card">
+    <h3>Three Types of Points</h3>
+    <table>
+      <tr><th>Type</th><th>Definition</th><th>Analogy</th></tr>
+      <tr><td><strong>Core Point</strong></td><td>Has ≥ <code>min_samples</code> neighbors within distance <code>eps</code></td><td>Busy city block — lots of neighbors nearby</td></tr>
+      <tr><td><strong>Border Point</strong></td><td>Not core, but within <code>eps</code> of a core point</td><td>City outskirts — near the busy area</td></tr>
+      <tr><td><strong>Noise Point</strong></td><td>Neither core nor border — isolated. Label = <strong>-1</strong></td><td>Lone farmhouse in the middle of nowhere</td></tr>
+    </table>
+    <h4>The Two Hyperparameters</h4>
+    <ul>
+      <li><code>eps</code> — how far you look around each point ("neighborhood radius")</li>
+      <li><code>min_samples</code> — minimum neighbors needed within eps to be a core point</li>
+    </ul>
+    <div class="callout warning">
+      <div class="callout-label">⚠️ Critical Rule</div>
+      Increase <code>min_samples</code> AND decrease <code>eps</code> → <strong>FEWER core points</strong> (not more). Both changes make it harder to qualify as core. This is Q3!
+    </div>
+  </div>
+  <div class="card">
+    <h3>Parameters vs. Hyperparameters for DBSCAN</h3>
+    <ul>
+      <li><span class="badge param">Hyperparameters</span> <code>eps</code>, <code>min_samples</code>, distance metric</li>
+      <li><span class="badge param">Parameters</span> <strong>None!</strong> DBSCAN is <em>non-parametric</em> — it stores no centroids, no weights. It just applies rules each time.</li>
+    </ul>
+    <div class="callout tip">
+      <div class="callout-label">💡 Non-Parametric?</div>
+      It means the model doesn't compress data into a fixed set of learned numbers. It uses the data as-is every time. K-Means stores K learned centroids; DBSCAN stores nothing.
+    </div>
+  </div>
+  <div class="card">
+    <h3>K-Means vs DBSCAN Failure Modes</h3>
+    <table>
+      <tr><th>Scenario</th><th>K-Means</th><th>DBSCAN</th></tr>
+      <tr><td>Round blobs, equal size</td><td>✅ Great</td><td>✅ Great</td></tr>
+      <tr><td>Rings / crescents / arbitrary shapes</td><td>❌ Fails</td><td>✅ Great</td></tr>
+      <tr><td>Clusters of very different densities</td><td>❌ Struggles</td><td>❌ Struggles</td></tr>
+      <tr><td>Many outliers</td><td>❌ Centroids get dragged</td><td>✅ Labels them -1</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 3: PCA -->
+<section id="pca">
+  <div class="section-header"><div class="section-num">3</div><h2>Principal Component Analysis (PCA)</h2></div>
+  <div class="card">
+    <h3>What is Dimensionality Reduction?</h3>
+    <p>Your data might have 1,000 features (columns). Many are redundant or correlated. Dimensionality reduction compresses them into fewer "super-features" that capture most of the important variation.</p>
+    <div class="callout analogy">
+      <div class="callout-label">📸 Photography Analogy</div>
+      Photographing a 3D sculpture always loses some depth info — you're projecting 3D onto 2D. But choosing the <em>best angle</em> preserves the most information. PCA finds that "best angle" for your data — the directions that show the most spread/variation.
+    </div>
+  </div>
+  <div class="card">
+    <h3>The Key Matrices</h3>
+    <table>
+      <tr><th>Matrix</th><th>Shape</th><th>What it contains</th></tr>
+      <tr><td><strong>X</strong></td><td>n × d</td><td>Original data. n = examples, d = features.</td></tr>
+      <tr><td><strong>W</strong></td><td>k × d</td><td>Principal components (directions). k = components kept.</td></tr>
+      <tr><td><strong>Z</strong></td><td>n × k</td><td>Compressed data. Same n examples, now in k-dimensional space.</td></tr>
+    </table>
+    <p><strong>Key relationship:</strong> <code>Z = X @ W.T</code> (compress) and <code>X̂ = Z @ W</code> (reconstruct)</p>
+    <div class="callout analogy">
+      <div class="callout-label">🗺️ Matrix Analogy</div>
+      X = spreadsheet of 5 students × 3 test scores. W = recipe for combining 3 scores into 2 "meta-scores" (e.g., "overall ability" and "math vs verbal lean"). Z = new spreadsheet: 5 students × 2 meta-scores.
+    </div>
+    <h4>Reading dimensions</h4>
+    <ul>
+      <li><strong>n</strong> = rows of X = number of data points</li>
+      <li><strong>d</strong> = columns of X = number of original features</li>
+      <li><strong>k</strong> = rows of W = number of components you keep</li>
+    </ul>
+    <p>If cluster centers have 2 coordinates → d = 2. If Z has shape (5, 2) → n=5 examples, k=2 components.</p>
+  </div>
+  <div class="card">
+    <h3>Explained Variance Ratio</h3>
+    <pre><code>pca.explained_variance_ratio_
+array([0.4890, 0.3925])</code></pre>
+    <div class="callout answer">
+      <div class="callout-label">📖 How to Read This</div>
+      <ul>
+        <li>Component 0 (PC1) explains <strong>48.9%</strong> of total variance in the data</li>
+        <li>Component 1 (PC2) explains <strong>39.25%</strong></li>
+        <li>Together: 48.9 + 39.25 = <strong>88.15%</strong> of all information is captured in just 2 numbers per example</li>
+        <li>The remaining 11.85% is in the discarded components</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Reconstruction Code</h3>
+    <pre><code># Reconstruct all examples
+X_reconstructed = Z @ W
+
+# Reconstruct ONLY example at index 4 (last row of Z)
+Z[4, :] @ W      # ← This is what Q7.3 asks for
+Z[4] @ W         # Same thing
+(Z @ W)[4, :]    # Also valid
+(Z @ W)[4]       # Also valid</code></pre>
+    <div class="callout tip">
+      <div class="callout-label">💡 Shape Check</div>
+      Z[4,:] has shape (2,). W has shape (2,3). Result = (3,) = one reconstructed example with d=3 features. ✓
+    </div>
+  </div>
+  <div class="card">
+    <h3>Information Loss in PCA</h3>
+    <p>When k &lt; d: information is lost (you discard components k+1 through d). When k = d: no loss, but you haven't reduced dimensions either.</p>
+    <p>In practice: choose k large enough to explain ~90%+ variance. Accept small loss for huge compression benefit.</p>
+  </div>
+  <div class="card">
+    <h3>Why PCA is "Linear"</h3>
+    <p>Each component is a <em>linear combination</em> (weighted sum) of features — no squaring, no multiplying features together. Example:</p>
+    <p>PC1 = 0.7×feature₁ + 0.04×feature₂ + (−0.72)×feature₃ ← just weights × features added up = linear</p>
+    <div class="callout tip">
+      <div class="callout-label">💡 Non-linear Alternatives</div>
+      t-SNE and UMAP are non-linear — they can "unfold" curved structures PCA cannot. But they don't support reconstruction.
+    </div>
+  </div>
+  <div class="card">
+    <h3>Strong Components — Extracting Extreme Examples</h3>
+    <p>Z's columns = component scores. High value in column 0 = that example strongly expresses Component 0.</p>
+    <p><strong>To find images where Component 0 is strongest (most positive):</strong></p>
+    <ol>
+      <li>Take column 0 from Z matrix</li>
+      <li>Sort values in descending order</li>
+      <li>Take top N indices</li>
+      <li>Retrieve original images/data at those indices</li>
+    </ol>
+    <pre><code>col_0 = Z[:, 0]
+top_indices = np.argsort(col_0)[::-1][:5]  # top 5 indices
+# display images[top_indices]</code></pre>
+    <div class="callout analogy">
+      <div class="callout-label">🏆 Analogy</div>
+      If Component 0 = "how cat-like a photo is," the example with the largest value in Z[:,0] is the most "cat-like" photo. Sort the column, take top indices, show those photos.
+    </div>
+  </div>
+  <div class="card">
+    <h3>PCA Hyperparameters &amp; Parameters</h3>
+    <ul>
+      <li><span class="badge param">Hyperparameter</span> <code>n_components</code> (k)</li>
+      <li><span class="badge param">Parameters (learned)</span> W matrix of principal components + explained variance ratios for each</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4: NMF -->
+<section id="nmf">
+  <div class="section-header"><div class="section-num">4</div><h2>Non-negative Matrix Factorization (NMF)</h2></div>
+  <div class="card">
+    <h3>The Core Idea</h3>
+    <p>NMF is like PCA but with one constraint: <strong>everything must be ≥ 0</strong>. No negative numbers allowed — not in the components, not in the weights.</p>
+    <p>NMF decomposes X ≈ W × H where both W and H are non-negative.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🧩 "Parts-Based" Analogy</div>
+      Imagine building faces from Lego parts: face = some eyebrows + some nose + some mouth. You can't have negative eyebrows! NMF decomposes data as additive combinations of parts. PCA might say "add lots of feature A and subtract feature B" — which doesn't make sense for pixels or word counts.
+    </div>
+  </div>
+  <div class="card">
+    <h3>PCA vs. NMF — Every Difference</h3>
+    <table>
+      <tr><th>Property</th><th>PCA</th><th>NMF</th></tr>
+      <tr><td>Data requirement</td><td>Any data (pos or neg)</td><td>Only non-negative data ≥ 0</td></tr>
+      <tr><td>Orthogonality</td><td>Components always orthogonal (perpendicular)</td><td>Components generally NOT orthogonal</td></tr>
+      <tr><td>Ordering</td><td>Clear: PC1 > PC2 > ... by variance explained</td><td>No natural order</td></tr>
+      <tr><td>Weights allowed</td><td>Positive AND negative</td><td>Positive ONLY (additive)</td></tr>
+      <tr><td>Interpretation</td><td>Can be abstract</td><td>Often intuitive "parts"</td></tr>
+    </table>
+    <div class="callout tip">
+      <div class="callout-label">💡 What does "orthogonal" mean?</div>
+      Orthogonal = perpendicular = at 90°. Like X and Y axes on a graph. PCA components are always at 90° to each other. NMF components can point in similar directions.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: GMM -->
+<section id="gmm">
+  <div class="section-header"><div class="section-num">5</div><h2>Gaussian Mixture Models (GMM)</h2></div>
+  <div class="card">
+    <h3>The Core Idea</h3>
+    <p>GMM is K-Means's smarter sibling. Instead of assuming spherical clusters, GMM assumes each cluster is a <strong>Gaussian (bell-curve) distribution</strong> — which can form ellipses of any orientation and size.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🎯 Shape Analogy</div>
+      K-Means draws circles around centroids. GMM draws ellipses — tall, wide, tilted, big, or small. Much better fit for real-world data!
+    </div>
+    <h4>Soft Assignments (Big Advantage)</h4>
+    <p>K-Means: "Point belongs to cluster 2, period." GMM: "Point is 70% cluster 2, 25% cluster 1, 5% cluster 3." Probabilities — honest about uncertainty when a point is near a boundary.</p>
+    <h4>Covariance Types in sklearn</h4>
+    <table>
+      <tr><th>Type</th><th>Shape allowed</th><th>Flexibility</th></tr>
+      <tr><td><code>spherical</code></td><td>Circles (like K-Means)</td><td>Least flexible</td></tr>
+      <tr><td><code>diag</code></td><td>Axis-aligned ellipses</td><td>Medium</td></tr>
+      <tr><td><code>tied</code></td><td>All same shape, different locations</td><td>Medium</td></tr>
+      <tr><td><code>full</code></td><td>Any tilted ellipse, each cluster different</td><td>Most flexible (can overfit)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ALL QUESTIONS -->
+<section id="questions">
+  <div class="section-header"><div class="section-num">Q</div><h2>Every Quiz Question — Fully Explained</h2></div>
+
+  <div class="question-block">
+    <div class="question-label">Question 1.1</div>
+    <div class="question-text">Two K-Means runs give different labels. Are they the same clusters?</div>
+    <table>
+      <tr><th>Example</th><th>Run A</th><th>Run B</th></tr>
+      <tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>0</td><td>0</td></tr>
+      <tr><td>3</td><td>0</td><td>0</td></tr><tr><td>4</td><td>1</td><td>2</td></tr>
+      <tr><td>5</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td></tr>
+    </table>
+    <div class="answer-label">✅ Answer: YES — same clusters!</div>
+    <p>Check which examples are grouped together (not what number they have):</p>
+    <ul>
+      <li>Run A cluster "1" = {examples 1,4,5} = Run B cluster "2" = {1,4,5} ✓</li>
+      <li>Run A cluster "0" = {2,3} = Run B cluster "0" = {2,3} ✓</li>
+      <li>Run A cluster "2" = {6} = Run B cluster "1" = {6} ✓</li>
+    </ul>
+    <p>Run B just renamed 1↔2. The groupings (and therefore the centroids) are identical. <strong>In clustering, the number is arbitrary — only membership matters.</strong></p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 1.2a — What is d?</div>
+    <div class="question-text">Cluster centers: (5.5, 3.7), (−2.6, 9.1), (1.0, −1.0). What is d?</div>
+    <div class="answer-label">✅ Answer: d = 2</div>
+    <p>Each cluster center is a point in feature space. If each center has <strong>2 coordinates</strong>, your data has 2 features → d = 2. If centers had 3 coordinates each, d = 3.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 1.2b — Assign point [0, 0]</div>
+    <div class="question-text">What cluster label gets assigned to [0, 0]?</div>
+    <div class="answer-label">✅ Answer: Label 2</div>
+    <p>Calculate Euclidean distance from [0,0] to each center (distance = √((x₁-x₂)² + (y₁-y₂)²)):</p>
+    <ul>
+      <li>To center 0 (5.5, 3.7): √(5.5² + 3.7²) = √(30.25 + 13.69) = √44 ≈ <strong>6.63</strong></li>
+      <li>To center 1 (−2.6, 9.1): √(2.6² + 9.1²) = √(6.76 + 82.81) ≈ <strong>9.46</strong></li>
+      <li>To center 2 (1.0, −1.0): √(1² + 1²) = √2 ≈ <strong>1.41</strong> ← CLOSEST</li>
+    </ul>
+    <p>Nearest centroid is center 2 → point gets label <strong>2</strong>.</p>
+    <div class="callout tip">
+      <div class="callout-label">💡 Euclidean Distance</div>
+      It's just the Pythagorean theorem: √(Δx² + Δy²). The straight-line distance between two points.
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 2.1 — K-Means trouble datasets</div>
+    <div class="question-text">Which datasets would K-Means struggle with?</div>
+    <div class="answer-label">✅ Answer: Datasets 2 and 4</div>
+    <p>K-Means fails when clusters are <strong>non-spherical</strong> (rings, crescents) or have <strong>very different densities/sizes</strong>. It assumes every cluster is a round blob of similar size. Dataset 2 likely has non-spherical shapes (e.g., concentric rings). Dataset 4 likely has clusters of very different density or size.</p>
+    <div class="callout analogy">
+      <div class="callout-label">🍕 Pizza Cutter Analogy</div>
+      K-Means is like a pizza cutter — it only makes straight cuts through the middle. If your clusters are shaped like a bullseye (ring inside ring), straight middle cuts will always mix the inner and outer rings.
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 2.2 — DBSCAN trouble datasets</div>
+    <div class="question-text">Which datasets would DBSCAN struggle with?</div>
+    <div class="answer-label">✅ Answer: Dataset 3</div>
+    <p>DBSCAN's weakness is <strong>clusters with very different densities</strong>. No single <code>eps</code> value can simultaneously capture both a tight dense cluster and a loose sparse one. Dataset 3 likely shows clusters at different densities.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 3 — True or False</div>
+    <div class="question-text">In DBSCAN, increasing min_samples AND decreasing eps gives MORE core points.</div>
+    <div class="answer-label">✅ Answer: FALSE</div>
+    <p>Both changes make core status <em>harder</em> to achieve:</p>
+    <ul>
+      <li><strong>↑ min_samples</strong> = you need MORE neighbors to be core → harder</li>
+      <li><strong>↓ eps</strong> = you look in a SMALLER radius → fewer neighbors found → harder</li>
+    </ul>
+    <p>Result: fewer core points, more noise (-1) points.</p>
+    <div class="callout tip">
+      <div class="callout-label">💡 Memory Trick</div>
+      Think of a bouncer: "You need 10 friends (min_samples) within 5 meters (eps) to enter." Raise to 15 friends AND shrink to 3 meters → way fewer people get in. Fewer core points!
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 4 — Parameters &amp; Hyperparameters</div>
+    <div class="question-text">What are the main parameters and hyperparameters of K-Means, DBSCAN, and PCA?</div>
+    <div class="answer-label">✅ Answer</div>
+    <table>
+      <tr><th>Algorithm</th><th>Hyperparameters (you set)</th><th>Parameters (model learns)</th></tr>
+      <tr><td><strong>K-Means</strong></td><td><code>n_clusters</code> (K)</td><td>W matrix: K cluster centers</td></tr>
+      <tr><td><strong>DBSCAN</strong></td><td><code>eps</code>, <code>min_samples</code>, metric</td><td><strong>None</strong> — non-parametric!</td></tr>
+      <tr><td><strong>PCA</strong></td><td><code>n_components</code> (k)</td><td>W matrix (principal components) + explained variances</td></tr>
+    </table>
+    <div class="callout tip">
+      <div class="callout-label">💡 Memory Rule</div>
+      <strong>Hyperparameter</strong> = goes in the constructor before fitting: <code>KMeans(n_clusters=3)</code>. <strong>Parameter</strong> = gets set during <code>.fit()</code>.
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 5 — PCA Information Loss</div>
+    <div class="question-text">Does PCA cause loss of information? Can you use it without loss?</div>
+    <div class="answer-label">✅ Answer</div>
+    <p><strong>Yes, PCA causes information loss</strong> when k &lt; d. PCA finds d principal components. Keeping only k of them discards the k+1 through d directions — which contained some variance. That variance is permanently lost.</p>
+    <p><strong>Can you avoid it?</strong> Set k = d. But then you haven't reduced anything — no benefit. In practice, accept small loss to get huge compression. A typical target is to keep enough components to explain ~90–95% of variance.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 6 — PCA vs. NMF Differences</div>
+    <div class="question-text">Name two differences between PCA and NMF.</div>
+    <div class="answer-label">✅ Answer (pick any two)</div>
+    <ol>
+      <li><strong>Data requirements</strong>: NMF requires non-negative data only. PCA works on any data.</li>
+      <li><strong>Orthogonality</strong>: PCA components are always orthogonal (perpendicular). NMF components generally are not.</li>
+      <li><strong>Component ordering</strong>: PCA has clear ordering by variance explained. NMF has no natural order.</li>
+      <li><strong>Signs</strong>: PCA allows negative weights. NMF allows only additive (positive) combinations.</li>
+    </ol>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 7.1 — Find n, d, k</div>
+    <div class="question-text">X is 5×3, Z is 5×2, W is 2×3. What are n, d, k?</div>
+    <div class="answer-label">✅ Answer: n=5, d=3, k=2</div>
+    <ul>
+      <li><strong>n = 5</strong> — rows of X (number of examples)</li>
+      <li><strong>d = 3</strong> — columns of X (number of original features)</li>
+      <li><strong>k = 2</strong> — rows of W = columns of Z (number of components kept)</li>
+    </ul>
+    <p>Quick validation: Z shape = n×k = 5×2 ✓. W shape = k×d = 2×3 ✓. Z@W = (5×2)@(2×3) = 5×3 = same shape as X ✓.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 7.2 — Strongest Component 1</div>
+    <div class="question-text">Which example (index 0–4) has the strongest Component 1?</div>
+    <pre><code>Z = [[0.41,  0.45],   # index 0 → Component 1 = 0.45
+     [0.13,  1.92],   # index 1 → Component 1 = 1.92  ← HIGHEST
+     [-1.5, -0.54],   # index 2 → Component 1 = -0.54
+     [-1.01,-0.79],   # index 3 → Component 1 = -0.79
+     [1.97, -1.04]]   # index 4 → Component 1 = -1.04</code></pre>
+    <div class="answer-label">✅ Answer: Index 1</div>
+    <p>Component 1 is the second column (column index 1) of Z. The largest value there is <strong>1.92</strong>, which is in row index 1. So example at index <strong>1</strong> has the strongest Component 1.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 7.3 — Reconstruction Code</div>
+    <div class="question-text">Show numpy code to reconstruct the example at index 4 (last row of Z).</div>
+    <div class="answer-label">✅ Answer</div>
+    <pre><code># Any of these are correct:
+Z[4, :] @ W      # Row 4 of Z × W  ← most direct
+Z[4] @ W         # Same thing (shorthand)
+(Z @ W)[4, :]    # Reconstruct all, then take row 4
+(Z @ W)[4]       # Same</code></pre>
+    <p>Why: Reconstruction formula is X̂ = Z @ W. For just one example, take that example's row from Z (shape: (k,) = (2,)) and multiply by W (shape: k×d = 2×3). Result: shape (d,) = (3,) — the reconstructed feature values.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 8 — Interpreting Explained Variance</div>
+    <div class="question-text">pca.explained_variance_ratio_ = [0.4890, 0.3925]. Interpret this.</div>
+    <div class="answer-label">✅ Answer</div>
+    <ul>
+      <li>First principal component (PC1) explains <strong>48.9%</strong> of all variance in the data</li>
+      <li>Second principal component (PC2) explains <strong>39.25%</strong></li>
+      <li>Together: 48.9 + 39.25 = <strong>88.15%</strong> of total variance captured in just 2 dimensions</li>
+      <li>Remaining 11.85% is spread across discarded components</li>
+    </ul>
+    <p>This is a great result! Only 2 numbers per example capture 88% of all the information.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 9 — Why is PCA "Linear"?</div>
+    <div class="question-text">Why is PCA called a linear dimensionality reduction technique?</div>
+    <div class="answer-label">✅ Answer</div>
+    <p>PCA is linear because both transformations involved are linear combinations (weighted sums):</p>
+    <ol>
+      <li>Each <strong>principal component</strong> = weighted sum of original features (no squaring, no multiplying features together)</li>
+      <li>Each <strong>compressed example in Z</strong> = weighted sum of principal components</li>
+    </ol>
+    <p>Example: PC1 = 0.7×f₁ + 0.04×f₂ + (−0.72)×f₃. That's a linear combination. Everything is just multiply-and-add.</p>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 10 — Ensembling Cluster Labels</div>
+    <div class="question-text">Is it good to naively ensemble cluster labels from different methods?</div>
+    <div class="answer-label">✅ Answer: No — two key reasons</div>
+    <p><strong>Reason 1 — Label Arbitrariness:</strong> Different algorithms may find the same clusters but assign completely different numbers. "Cluster 0" in K-Means might be "Cluster 3" in DBSCAN. You can't vote or average labels when the numbers mean different things!</p>
+    <p><strong>Reason 2 — Different Assumptions:</strong> K-Means assumes spherical clusters, DBSCAN finds density regions, GMM fits ellipses. They genuinely may find different structures. Combining them without understanding why they disagree could be misleading.</p>
+    <div class="callout analogy">
+      <div class="callout-label">📦 Box Sorting Analogy</div>
+      Three people sort packages into boxes labeled A/B/C, 1/2/3, and Red/Blue/Green. Even if they all sorted the same way, you can't "average" A, 1, and Red together — those labels mean nothing in relation to each other until you figure out which label maps to which.
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Question 11 — Extracting Strong Component Images</div>
+    <div class="question-text">How are images where Component 0 is "strong in the positive direction" extracted?</div>
+    <div class="answer-label">✅ Answer</div>
+    <ol>
+      <li>Extract <strong>column 0</strong> from the Z matrix — this has each image's Component 0 score</li>
+      <li><strong>Sort descending</strong> — largest values first (most positive = strongest expression of Component 0)</li>
+      <li>Take the <strong>top N row indices</strong></li>
+      <li>Go back to original dataset and <strong>display images at those indices</strong></li>
+    </ol>
+    <pre><code>col_0_scores = Z[:, 0]             # Component 0 column
+sorted_idx = np.argsort(col_0_scores)[::-1]  # sort descending
+top_5_idx = sorted_idx[:5]         # grab top 5 indices
+# display: images[top_5_idx]</code></pre>
+    <div class="callout analogy">
+      <div class="callout-label">🏆 Analogy</div>
+      If Component 0 captures "cat-like features" in photos, the images with the highest Z[:,0] values are the most cat-like photos. Sort that column, grab top indices, show those images.
+    </div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheatsheet">
+  <div class="section-header"><div class="section-num">⚡</div><h2>Quick-Reference Cheat Sheet</h2></div>
+  <div class="card">
+    <h3>Full Algorithm Comparison</h3>
+    <table>
+      <tr><th>Property</th><th>K-Means</th><th>DBSCAN</th><th>GMM</th><th>PCA</th><th>NMF</th></tr>
+      <tr><td>Type</td><td>Clustering</td><td>Clustering</td><td>Clustering</td><td>Dim Reduction</td><td>Dim Reduction</td></tr>
+      <tr><td>Hyperparameters</td><td>K</td><td>eps, min_samples</td><td>n_components, cov_type</td><td>k</td><td>k</td></tr>
+      <tr><td>Learned parameters</td><td>K centroids</td><td>None</td><td>Means &amp; covariances</td><td>W + variances</td><td>W and H</td></tr>
+      <tr><td>Handles outliers</td><td>No</td><td>Yes (label=-1)</td><td>Partially</td><td>N/A</td><td>N/A</td></tr>
+      <tr><td>Cluster shapes</td><td>Spherical only</td><td>Any shape</td><td>Elliptical</td><td>N/A</td><td>N/A</td></tr>
+      <tr><td>Needs non-neg data</td><td>No</td><td>No</td><td>No</td><td>No</td><td>YES</td></tr>
+      <tr><td>Linear?</td><td>N/A</td><td>N/A</td><td>N/A</td><td>Yes</td><td>Yes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Key Formulas</h3>
+    <table>
+      <tr><th>Formula</th><th>Meaning</th></tr>
+      <tr><td><code>Z = X @ W.T</code></td><td>Compress data from d-dim to k-dim</td></tr>
+      <tr><td><code>X̂ = Z @ W</code></td><td>Reconstruct (approximate) original data</td></tr>
+      <tr><td><code>Z[i] @ W</code></td><td>Reconstruct single example i</td></tr>
+      <tr><td>dist = √(Σ(xᵢ−yᵢ)²)</td><td>Euclidean distance (Pythagorean theorem)</td></tr>
+      <tr><td>Σ explained_variance_ratio_</td><td>Total % of variance kept</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Critical True/False Summary</h3>
+    <table>
+      <tr><th>Statement</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>↑ min_samples + ↓ eps → more core points</td><td>❌ FALSE</td><td>Both make it harder to be core</td></tr>
+      <tr><td>PCA always causes information loss</td><td>⚠️ True when k&lt;d, False when k=d</td><td>Discarded components = lost info</td></tr>
+      <tr><td>DBSCAN is non-parametric (no learned params)</td><td>✅ TRUE</td><td>Stores no centroids or weights</td></tr>
+      <tr><td>PCA components are always orthogonal</td><td>✅ TRUE</td><td>By mathematical construction</td></tr>
+      <tr><td>K-Means label numbers are meaningful</td><td>❌ FALSE</td><td>Only grouping matters, not numbers</td></tr>
+      <tr><td>NMF works on negative data</td><td>❌ FALSE</td><td>Requires X, W, H all ≥ 0</td></tr>
+      <tr><td>Can naively ensemble cluster labels</td><td>❌ FALSE</td><td>Labels are arbitrary across methods</td></tr>
+    </table>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
